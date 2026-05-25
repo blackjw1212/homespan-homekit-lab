@@ -25,4 +25,7 @@ jobs:
 
       - name: Check for accidental secrets
         run: |
-          ! grep -RInE "(password|api_key|private_key|token)\\s*=" .
+          if grep -RInE --exclude-dir=.git --exclude=repository-check.yml "(password|api_key|private_key|token)[[:space:]]*=" .; then
+            echo "Potential secret-like assignment found."
+            exit 1
+          fi
