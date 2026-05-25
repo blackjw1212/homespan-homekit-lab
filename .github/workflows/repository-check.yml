@@ -1,0 +1,28 @@
+name: Repository check
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  sanity:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify expected files
+        run: |
+          test -f README.md
+          test -f LICENSE
+          test -f platformio.ini
+          test -f docs/stability-checklist.md
+          test -f examples/simple-light/src/main.cpp
+
+      - name: Check for accidental secrets
+        run: |
+          ! grep -RInE "(password|api_key|private_key|token)\\s*=" .

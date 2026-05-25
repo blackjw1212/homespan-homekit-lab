@@ -1,0 +1,8 @@
+.pio/
+.vscode/
+.DS_Store
+._*
+*.log
+secrets.h
+secrets.hpp
+secrets.ini
